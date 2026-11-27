@@ -18,6 +18,7 @@ export function InboxCard({ style }: { style?: CSSProperties }) {
   return (
     <Card
       title="Inbox"
+      subtitle="Latest messages in your inbox"
       style={style}
       icon={<MailIcon width={16} height={16} />}
       badge={

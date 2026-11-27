@@ -7,13 +7,14 @@ export function WorkoutCard({ style }: { style?: CSSProperties }) {
   return (
     <Card
       title="Today's training"
+      subtitle="Suggested plan — what to do today"
       badge={<SampleBadge />}
       style={style}
       icon={<ActivityIcon width={16} height={16} />}
     >
       <div className="flex flex-col gap-6 sm:flex-row sm:items-start sm:justify-between">
         <div className="min-w-0">
-          <p className="kicker mb-2 text-accent-ink">Suggested · {workout.focus}</p>
+          <p className="kicker mb-2 text-accent-ink">{workout.focus}</p>
           <h3 className="font-display text-2xl leading-tight text-ink sm:text-3xl">
             {workout.title}
           </h3>
@@ -53,36 +54,44 @@ export function WorkoutCard({ style }: { style?: CSSProperties }) {
 }
 
 function LoadDial({ value }: { value: number }) {
-  const r = 26;
+  const r = 30;
   const c = 2 * Math.PI * r;
   const offset = c - (value / 100) * c;
   return (
-    <div className="relative flex shrink-0 items-center justify-center">
-      <svg width="76" height="76" viewBox="0 0 76 76" className="-rotate-90">
-        <circle
-          cx="38"
-          cy="38"
-          r={r}
-          fill="none"
-          stroke="rgba(255,255,255,0.08)"
-          strokeWidth="5"
-        />
-        <circle
-          cx="38"
-          cy="38"
-          r={r}
-          fill="none"
-          stroke="var(--color-accent)"
-          strokeWidth="5"
-          strokeLinecap="round"
-          strokeDasharray={c}
-          strokeDashoffset={offset}
-        />
-      </svg>
-      <div className="absolute flex flex-col items-center leading-none">
-        <span className="font-display text-xl text-ink tnum">{value}</span>
-        <span className="kicker mt-1 text-[8.5px]">Load</span>
+    <div className="flex shrink-0 flex-col items-center gap-2.5">
+      <div className="relative grid h-[84px] w-[84px] place-items-center">
+        <svg
+          width="84"
+          height="84"
+          viewBox="0 0 84 84"
+          className="absolute inset-0"
+        >
+          <circle
+            cx="42"
+            cy="42"
+            r={r}
+            fill="none"
+            stroke="rgba(255,255,255,0.08)"
+            strokeWidth="6"
+          />
+          <circle
+            cx="42"
+            cy="42"
+            r={r}
+            fill="none"
+            stroke="var(--color-accent)"
+            strokeWidth="6"
+            strokeLinecap="round"
+            strokeDasharray={c}
+            strokeDashoffset={offset}
+            transform="rotate(-90 42 42)"
+          />
+        </svg>
+        <span className="font-display text-[26px] leading-none text-ink tnum">
+          {value}
+        </span>
       </div>
+      <span className="kicker">Load</span>
     </div>
   );
 }

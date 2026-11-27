@@ -9,6 +9,7 @@ export function StravaCard({ style }: { style?: CSSProperties }) {
   return (
     <Card
       title="Strava"
+      subtitle="Your activity log — what you've already done"
       badge={<SampleBadge />}
       style={style}
       icon={<RouteIcon width={16} height={16} />}

@@ -25,6 +25,7 @@ export function TasksCard({ style }: { style?: React.CSSProperties }) {
   return (
     <Card
       title="Today's focus"
+      subtitle="What needs doing today"
       badge={<SampleBadge />}
       style={style}
       icon={<CheckIcon width={16} height={16} />}

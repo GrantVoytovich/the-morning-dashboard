@@ -38,6 +38,7 @@ export function QuoteCard({ style }: { style?: CSSProperties }) {
   return (
     <Card
       title="Quote of the day"
+      subtitle="A little daily inspiration"
       badge={badge}
       style={style}
       icon={<QuoteIcon width={16} height={16} />}

@@ -18,14 +18,14 @@ export type Task = {
 export const tasks: Task[] = [
   {
     id: "t1",
-    title: "Ship the regression-model portfolio tab",
-    context: "MLB project",
+    title: "Ship the real-time analytics dashboard",
+    context: "Side project",
     priority: "high",
     done: false,
   },
   {
     id: "t2",
-    title: "Review open PR on horse-speed analyzer",
+    title: "Review PR: migrate API routes to edge runtime",
     context: "Code review",
     priority: "high",
     done: false,

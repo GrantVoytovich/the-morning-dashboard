@@ -26,6 +26,7 @@ export function OnThisDayCard({ style }: { style?: CSSProperties }) {
   return (
     <Card
       title="On this day"
+      subtitle="Real events from this date in history"
       badge={<LiveBadge />}
       style={style}
       icon={<GlobeIcon width={16} height={16} />}

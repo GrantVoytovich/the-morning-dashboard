@@ -20,6 +20,7 @@ export function CalendarCard({ style }: { style?: CSSProperties }) {
   return (
     <Card
       title="Schedule"
+      subtitle="Everything on your calendar today"
       badge={<SampleBadge />}
       style={style}
       icon={<CalendarIcon width={16} height={16} />}
