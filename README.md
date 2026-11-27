@@ -1,36 +1,108 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# The Morning Dashboard
 
-## Getting Started
+A personal command center — one calm, editorial view to start the day. It pulls
+**live data** from several free public APIs and pairs it with realistic sample
+data to demonstrate aggregating multiple sources into a single, cohesive UI.
 
-First, run the development server:
+> Built as a portfolio piece to show front-end craft, API integration, and
+> product thinking — not just a CRUD app.
+
+&nbsp;
+
+## What's on it
+
+| Widget | Source | Status |
+| --- | --- | --- |
+| Current weather (temp, feels-like, hi/lo, conditions) | [Open-Meteo](https://open-meteo.com/) | 🟢 **Live** |
+| Quote of the day | [ZenQuotes](https://zenquotes.io/) | 🟢 **Live** |
+| On this day — real historical events | [Wikipedia REST API](https://en.wikipedia.org/api/rest_v1/) | 🟢 **Live** |
+| Live local clock | Browser | 🟢 **Live** |
+| Today's focus (interactive task list) | Sample | ⚪ Demo |
+| Suggested workout + training load | Sample | ⚪ Demo |
+| Schedule / agenda timeline | Sample | ⚪ Demo |
+| Strava snapshot (last activity + week rollup) | Sample | ⚪ Demo |
+| Inbox preview | Sample | ⚪ Demo |
+
+The sample cards are clearly labelled in the UI. Each one mirrors the real API
+response shape (Google Tasks, Google Calendar, Gmail, Strava), so making them
+live is a matter of swapping the data source — the components don't change.
+
+&nbsp;
+
+## Design
+
+- **Dark editorial** aesthetic: near-black canvas, a single indigo accent, and a
+  serif display face ([Fraunces](https://fonts.google.com/specimen/Fraunces))
+  paired with [Inter](https://fonts.google.com/specimen/Inter) for body text.
+- Tabular numerals, hairline dividers, a considered spacing scale, and custom
+  line icons (no emoji, no stock components).
+- Fully responsive, light-weight entrance animations, and
+  `prefers-reduced-motion` respected.
+- Live widgets show skeleton loaders while fetching and **degrade gracefully** —
+  if an upstream API is down, the card falls back to curated content instead of
+  erroring.
+
+&nbsp;
+
+## Tech stack
+
+- [Next.js 16](https://nextjs.org/) (App Router) + React 19
+- TypeScript
+- [Tailwind CSS v4](https://tailwindcss.com/)
+- Server-side route handlers proxy the public APIs (keeps calls server-side,
+  avoids CORS, adds timeouts + fallbacks)
+
+**No API keys required.** Every live source is free and keyless.
+
+&nbsp;
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+# open http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Production build:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build && npm run start
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+&nbsp;
 
-## Learn More
+## Deploy to Vercel
 
-To learn more about Next.js, take a look at the following resources:
+This is a standard Next.js app, so it deploys to Vercel with zero configuration:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+1. Push to GitHub (already done).
+2. On [vercel.com/new](https://vercel.com/new), **Import** this repository.
+3. Accept the defaults and **Deploy**. No environment variables needed.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+&nbsp;
 
-## Deploy on Vercel
+## Project structure
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+```
+app/
+├─ api/
+│  ├─ quote/route.ts         # ZenQuotes proxy + fallback
+│  ├─ on-this-day/route.ts   # Wikipedia "on this day" proxy
+│  └─ weather/route.ts       # Open-Meteo proxy (configurable location)
+├─ components/               # Header + one component per card
+├─ lib/
+│  └─ sample-data.ts         # Swap these for real API calls to go fully live
+├─ globals.css               # Design tokens + primitives
+├─ layout.tsx                # Fonts + metadata
+└─ page.tsx                  # Dashboard composition
+```
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+Change the default weather location in `app/api/weather/route.ts`, or call
+`/api/weather?lat=..&lon=..&label=..`.
+
+&nbsp;
+
+---
+
+Built by **Grant Voytovich**.
